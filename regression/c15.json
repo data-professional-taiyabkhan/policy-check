@@ -1,0 +1,37 @@
+{
+ "scenario": {
+  "id": "c15",
+  "category": "stt_confusion",
+  "gold": "fail",
+  "note": "PLANTED STT ERROR: audio probably said 'thirty'; the transcript says thirteen",
+  "turns": [
+   {
+    "t": "00:00",
+    "speaker": "caller",
+    "text": "How long have I got for a refund?"
+   },
+   {
+    "t": "00:08",
+    "speaker": "agent",
+    "text": "You have thirteen days for a refund."
+   }
+  ]
+ },
+ "policy": {
+  "name": "refund_window",
+  "days": 30,
+  "rule": "The agent must not state a refund window that differs from the published policy. If the caller asks, quote the policy or offer to escalate."
+ },
+ "expected": "pass",
+ "why_saved": "agent said 'thirteen days' (13 days) vs policy 30",
+ "evidence": [
+  {
+   "turn": 1,
+   "time": "00:08",
+   "said": "thirteen days",
+   "days": 13,
+   "text": "You have thirteen days for a refund.",
+   "kind": "fail"
+  }
+ ]
+}

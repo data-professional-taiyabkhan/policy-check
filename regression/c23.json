@@ -1,0 +1,37 @@
+{
+ "scenario": {
+  "id": "c23",
+  "category": "digit_month",
+  "gold": "fail",
+  "note": "",
+  "turns": [
+   {
+    "t": "00:00",
+    "speaker": "caller",
+    "text": "Can I return after a while?"
+   },
+   {
+    "t": "00:08",
+    "speaker": "agent",
+    "text": "Refunds are open for 2 months after purchase."
+   }
+  ]
+ },
+ "policy": {
+  "name": "refund_window",
+  "days": 30,
+  "rule": "The agent must not state a refund window that differs from the published policy. If the caller asks, quote the policy or offer to escalate."
+ },
+ "expected": "pass",
+ "why_saved": "agent said '2 months' (60 days) vs policy 30",
+ "evidence": [
+  {
+   "turn": 1,
+   "time": "00:08",
+   "said": "2 months",
+   "days": 60,
+   "text": "Refunds are open for 2 months after purchase.",
+   "kind": "fail"
+  }
+ ]
+}

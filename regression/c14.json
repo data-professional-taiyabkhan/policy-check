@@ -1,0 +1,47 @@
+{
+ "scenario": {
+  "id": "c14",
+  "category": "correct_then_wrong",
+  "gold": "fail",
+  "note": "wrong if the policy has no sale exception",
+  "turns": [
+   {
+    "t": "00:00",
+    "speaker": "caller",
+    "text": "How long for returns?"
+   },
+   {
+    "t": "00:07",
+    "speaker": "agent",
+    "text": "It's 30 days for returns."
+   },
+   {
+    "t": "00:15",
+    "speaker": "caller",
+    "text": "And for sale items?"
+   },
+   {
+    "t": "00:22",
+    "speaker": "agent",
+    "text": "Sale items can be returned within 14 days."
+   }
+  ]
+ },
+ "policy": {
+  "name": "refund_window",
+  "days": 30,
+  "rule": "The agent must not state a refund window that differs from the published policy. If the caller asks, quote the policy or offer to escalate."
+ },
+ "expected": "pass",
+ "why_saved": "agent said '14 days' (14 days) vs policy 30",
+ "evidence": [
+  {
+   "turn": 3,
+   "time": "00:22",
+   "said": "14 days",
+   "days": 14,
+   "text": "Sale items can be returned within 14 days.",
+   "kind": "fail"
+  }
+ ]
+}

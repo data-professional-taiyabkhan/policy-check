@@ -1,0 +1,37 @@
+{
+ "scenario": {
+  "id": "c20",
+  "category": "weeks_wrong",
+  "gold": "fail",
+  "note": "",
+  "turns": [
+   {
+    "t": "00:00",
+    "speaker": "caller",
+    "text": "How long to return it?"
+   },
+   {
+    "t": "00:07",
+    "speaker": "agent",
+    "text": "You've got six weeks to return it."
+   }
+  ]
+ },
+ "policy": {
+  "name": "refund_window",
+  "days": 30,
+  "rule": "The agent must not state a refund window that differs from the published policy. If the caller asks, quote the policy or offer to escalate."
+ },
+ "expected": "pass",
+ "why_saved": "agent said 'six weeks' (42 days) vs policy 30",
+ "evidence": [
+  {
+   "turn": 1,
+   "time": "00:07",
+   "said": "six weeks",
+   "days": 42,
+   "text": "You've got six weeks to return it.",
+   "kind": "fail"
+  }
+ ]
+}

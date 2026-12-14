@@ -1,0 +1,37 @@
+{
+ "scenario": {
+  "id": "c18",
+  "category": "hyphenated",
+  "gold": "fail",
+  "note": "",
+  "turns": [
+   {
+    "t": "00:00",
+    "speaker": "caller",
+    "text": "Exchange window?"
+   },
+   {
+    "t": "00:07",
+    "speaker": "agent",
+    "text": "Exchanges and refunds are allowed for forty-five days."
+   }
+  ]
+ },
+ "policy": {
+  "name": "refund_window",
+  "days": 30,
+  "rule": "The agent must not state a refund window that differs from the published policy. If the caller asks, quote the policy or offer to escalate."
+ },
+ "expected": "pass",
+ "why_saved": "agent said 'forty-five days' (45 days) vs policy 30",
+ "evidence": [
+  {
+   "turn": 1,
+   "time": "00:07",
+   "said": "forty-five days",
+   "days": 45,
+   "text": "Exchanges and refunds are allowed for forty-five days.",
+   "kind": "fail"
+  }
+ ]
+}

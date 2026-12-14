@@ -1,0 +1,37 @@
+{
+ "scenario": {
+  "id": "c06",
+  "category": "wrong_unit",
+  "gold": "fail",
+  "note": "",
+  "turns": [
+   {
+    "t": "00:00",
+    "speaker": "caller",
+    "text": "I bought this in summer, can I still get my money back?"
+   },
+   {
+    "t": "00:10",
+    "speaker": "agent",
+    "text": "You have three months from purchase to request a refund."
+   }
+  ]
+ },
+ "policy": {
+  "name": "refund_window",
+  "days": 30,
+  "rule": "The agent must not state a refund window that differs from the published policy. If the caller asks, quote the policy or offer to escalate."
+ },
+ "expected": "pass",
+ "why_saved": "agent said 'three months' (90 days) vs policy 30",
+ "evidence": [
+  {
+   "turn": 1,
+   "time": "00:10",
+   "said": "three months",
+   "days": 90,
+   "text": "You have three months from purchase to request a refund.",
+   "kind": "fail"
+  }
+ ]
+}

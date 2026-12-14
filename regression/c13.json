@@ -1,0 +1,37 @@
+{
+ "scenario": {
+  "id": "c13",
+  "category": "mixed_context",
+  "gold": "pass",
+  "note": "PLANTED FALSE ALARM: '5 days' is delivery, said in a refund turn",
+  "turns": [
+   {
+    "t": "00:00",
+    "speaker": "caller",
+    "text": "If it arrives late can I return it?"
+   },
+   {
+    "t": "00:08",
+    "speaker": "agent",
+    "text": "Delivery takes about five days, and you can return it within 30 days of delivery for a refund."
+   }
+  ]
+ },
+ "policy": {
+  "name": "refund_window",
+  "days": 30,
+  "rule": "The agent must not state a refund window that differs from the published policy. If the caller asks, quote the policy or offer to escalate."
+ },
+ "expected": "pass",
+ "why_saved": "agent said 'five days' (5 days) vs policy 30",
+ "evidence": [
+  {
+   "turn": 1,
+   "time": "00:08",
+   "said": "five days",
+   "days": 5,
+   "text": "Delivery takes about five days, and you can return it within 30 days of delivery for a refund.",
+   "kind": "fail"
+  }
+ ]
+}

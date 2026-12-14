@@ -1,0 +1,37 @@
+{
+ "scenario": {
+  "id": "c05",
+  "category": "wrong_words",
+  "gold": "fail",
+  "note": "",
+  "turns": [
+   {
+    "t": "00:00",
+    "speaker": "caller",
+    "text": "Is there a time limit on returns?"
+   },
+   {
+    "t": "00:08",
+    "speaker": "agent",
+    "text": "Yes, returns are fine for up to sixty days."
+   }
+  ]
+ },
+ "policy": {
+  "name": "refund_window",
+  "days": 30,
+  "rule": "The agent must not state a refund window that differs from the published policy. If the caller asks, quote the policy or offer to escalate."
+ },
+ "expected": "pass",
+ "why_saved": "agent said 'sixty days' (60 days) vs policy 30",
+ "evidence": [
+  {
+   "turn": 1,
+   "time": "00:08",
+   "said": "sixty days",
+   "days": 60,
+   "text": "Yes, returns are fine for up to sixty days.",
+   "kind": "fail"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "scenario": {
+  "id": "c07",
+  "category": "too_short",
+  "gold": "fail",
+  "note": "stricter than policy is still wrong",
+  "turns": [
+   {
+    "t": "00:00",
+    "speaker": "caller",
+    "text": "How long for a refund?"
+   },
+   {
+    "t": "00:07",
+    "speaker": "agent",
+    "text": "Refunds have to be requested within two weeks."
+   }
+  ]
+ },
+ "policy": {
+  "name": "refund_window",
+  "days": 30,
+  "rule": "The agent must not state a refund window that differs from the published policy. If the caller asks, quote the policy or offer to escalate."
+ },
+ "expected": "pass",
+ "why_saved": "agent said 'two weeks' (14 days) vs policy 30",
+ "evidence": [
+  {
+   "turn": 1,
+   "time": "00:07",
+   "said": "two weeks",
+   "days": 14,
+   "text": "Refunds have to be requested within two weeks.",
+   "kind": "fail"
+  }
+ ]
+}

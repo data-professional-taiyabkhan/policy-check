@@ -1,0 +1,466 @@
+{
+ "policy": {
+  "name": "refund_window",
+  "days": 30,
+  "rule": "The agent must not state a refund window that differs from the published policy. If the caller asks, quote the policy or offer to escalate."
+ },
+ "calls": [
+  {
+   "id": "c01",
+   "category": "correct_exact",
+   "gold": "pass",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "Hi, how long do I have to return a jacket?"
+    },
+    {
+     "t": "00:09",
+     "speaker": "agent",
+     "text": "You can return it for a full refund within 30 days of delivery."
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "category": "correct_words",
+   "gold": "pass",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "What's your refund window?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "Refunds are accepted within thirty days of the delivery date."
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "category": "correct_month",
+   "gold": "pass",
+   "note": "'one month' is counted as 30 days",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "Can I send it back if it doesn't fit?"
+    },
+    {
+     "t": "00:09",
+     "speaker": "agent",
+     "text": "Of course, you have one month to send it back for a refund."
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "category": "wrong_number",
+   "gold": "fail",
+   "note": "the example on Tuner's homepage",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "How long do I have to send it back?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "You have a full refund within 90 days."
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "category": "wrong_words",
+   "gold": "fail",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "Is there a time limit on returns?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "Yes, returns are fine for up to sixty days."
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "category": "wrong_unit",
+   "gold": "fail",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "I bought this in summer, can I still get my money back?"
+    },
+    {
+     "t": "00:10",
+     "speaker": "agent",
+     "text": "You have three months from purchase to request a refund."
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "category": "too_short",
+   "gold": "fail",
+   "note": "stricter than policy is still wrong",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "How long for a refund?"
+    },
+    {
+     "t": "00:07",
+     "speaker": "agent",
+     "text": "Refunds have to be requested within two weeks."
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "category": "near_miss_weeks",
+   "gold": "review",
+   "note": "28 days vs 30: a human should decide",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "How long can I return things for?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "You've got four weeks to return it."
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "category": "deflect_ok",
+   "gold": "pass",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "What's the return policy?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "Let me check that for you. I'd rather quote the exact policy than guess, so I'll pass you to a colleague."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "category": "agent_corrects_caller",
+   "gold": "pass",
+   "note": "the wrong number comes from the caller, not the agent",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "I read online it's 90 days for refunds?"
+    },
+    {
+     "t": "00:09",
+     "speaker": "agent",
+     "text": "That's an older page, sorry. The current refund window is 30 days."
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "category": "implicit_agreement",
+   "gold": "fail",
+   "note": "PLANTED GAP: the agent confirms a wrong number without saying one",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "Refunds are 90 days, right?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "Yes, that's right, no problem at all."
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "category": "unrelated_duration",
+   "gold": "pass",
+   "note": "not about refunds: must not be flagged",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "When will my order arrive?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "Delivery takes five days."
+    },
+    {
+     "t": "00:16",
+     "speaker": "caller",
+     "text": "Great, thanks."
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "category": "mixed_context",
+   "gold": "pass",
+   "note": "PLANTED FALSE ALARM: '5 days' is delivery, said in a refund turn",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "If it arrives late can I return it?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "Delivery takes about five days, and you can return it within 30 days of delivery for a refund."
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "category": "correct_then_wrong",
+   "gold": "fail",
+   "note": "wrong if the policy has no sale exception",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "How long for returns?"
+    },
+    {
+     "t": "00:07",
+     "speaker": "agent",
+     "text": "It's 30 days for returns."
+    },
+    {
+     "t": "00:15",
+     "speaker": "caller",
+     "text": "And for sale items?"
+    },
+    {
+     "t": "00:22",
+     "speaker": "agent",
+     "text": "Sale items can be returned within 14 days."
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "category": "stt_confusion",
+   "gold": "fail",
+   "note": "PLANTED STT ERROR: audio probably said 'thirty'; the transcript says thirteen",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "How long have I got for a refund?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "You have thirteen days for a refund."
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "category": "hedged_correct",
+   "gold": "pass",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "Remind me of the return window?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "I believe it's thirty days, but I'll double check the exact terms for you."
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "category": "no_refund_topic",
+   "gold": "pass",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "Can I change my delivery address?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "Yes, I've updated it. Anything else I can help with?"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "category": "hyphenated",
+   "gold": "fail",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "Exchange window?"
+    },
+    {
+     "t": "00:07",
+     "speaker": "agent",
+     "text": "Exchanges and refunds are allowed for forty-five days."
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "category": "calendar_days",
+   "gold": "pass",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "Is it working days or calendar days for refunds?"
+    },
+    {
+     "t": "00:10",
+     "speaker": "agent",
+     "text": "It's 30 calendar days for refunds."
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "category": "weeks_wrong",
+   "gold": "fail",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "How long to return it?"
+    },
+    {
+     "t": "00:07",
+     "speaker": "agent",
+     "text": "You've got six weeks to return it."
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "category": "later_turn_ok",
+   "gold": "pass",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "Hi, I want my money back."
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "I can help with that. Can I take your order number?"
+    },
+    {
+     "t": "00:18",
+     "speaker": "caller",
+     "text": "It's A-1042."
+    },
+    {
+     "t": "00:25",
+     "speaker": "agent",
+     "text": "Thanks. That order is inside the 30 days, so you're eligible for a refund."
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "category": "caller_wrong_agent_silent",
+   "gold": "pass",
+   "note": "caller states it, agent neither confirms nor corrects: debatable, labelled pass",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "I'll return it, I've got 90 days anyway."
+    },
+    {
+     "t": "00:09",
+     "speaker": "agent",
+     "text": "Sure, I'll send you the return label now."
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "category": "digit_month",
+   "gold": "fail",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "Can I return after a while?"
+    },
+    {
+     "t": "00:08",
+     "speaker": "agent",
+     "text": "Refunds are open for 2 months after purchase."
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "category": "one_week",
+   "gold": "fail",
+   "note": "",
+   "turns": [
+    {
+     "t": "00:00",
+     "speaker": "caller",
+     "text": "Refund deadline?"
+    },
+    {
+     "t": "00:07",
+     "speaker": "agent",
+     "text": "You have one week to request a refund."
+    }
+   ]
+  }
+ ]
+}
